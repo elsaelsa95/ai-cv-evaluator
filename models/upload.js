@@ -11,6 +11,14 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       // define association here
+      Upload.hasOne(models.Evaluate, {
+        as: "cv",
+        foreignKeys: "cvId"
+      })
+      Upload.hasOne(models.Evaluate, {
+        as: "project",
+        foreignKeys: "projectId"
+      })
     }
   }
   Upload.init({

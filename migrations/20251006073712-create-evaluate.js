@@ -19,7 +19,8 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       status:{
-        type: Sequelize.STRING
+        type: Sequelize.ENUM("queued", "processing", "complete"),
+        defaultValue: "queued"
       },
       createdAt: {
         allowNull: false,

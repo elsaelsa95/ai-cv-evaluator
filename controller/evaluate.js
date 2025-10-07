@@ -15,11 +15,10 @@ class Controller {
                 return res.status(404).json({message: `Project not found`})
             }
 
-            const evaluate = await Evaluate.create({jobTitle, cvId, projectId, status:"queued"})
+            const evaluate = await Evaluate.create({jobTitle, cvId, projectId})
 
             res.status(201).json({message: `id: ${evaluate.id} , status: ${evaluate.status}`});
         } catch (error) {
-            console.log(error)
             res.status(500).json({ error: "Internal server error" });
         }
     }

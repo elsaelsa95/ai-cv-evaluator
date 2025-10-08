@@ -25,7 +25,12 @@ module.exports = (sequelize, DataTypes) => {
     jobTitle: DataTypes.STRING,
     cvId: DataTypes.INTEGER,
     projectId: DataTypes.INTEGER,
-    status: DataTypes.STRING,
+    status: DataTypes.ENUM("queued", "processing", "complete"),
+    cvMatchRate: DataTypes.FLOAT,
+    cvFeedback: DataTypes.TEXT,
+    projectScore: DataTypes.FLOAT,
+    projectFeedback: DataTypes.TEXT,
+    overallSummary: DataTypes.TEXT,
   }, {
     sequelize,
     modelName: 'Evaluate',

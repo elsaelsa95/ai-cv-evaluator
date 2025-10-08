@@ -9,16 +9,16 @@ class Controller {
             if (!findJobId){
                 return res.status(404).json({message: `Job not found`})
             }
-            findJobId.status == "completed" ?
+            findJobId.status == "complete" ?
             res.status(200).json({message: 
-                `id: ${findJobId.id}, 
+            `id: ${findJobId.id}, 
                 status: ${findJobId.status},
                 result: {
-                    cv_match_rate: ${findJobId.cv_match_rate},
-                    cv_feedback: ${findJobId.cv_feedback},
-                    project_score: ${findJobId.project_score},
-                    project_feedback: ${findJobId.project_feedback},
-                    overall_summary: ${findJobId_summary}
+                    cv_match_rate: ${findJobId.cvMatchRate},
+                    cv_feedback: ${findJobId.cvFeedback},
+                    project_score: ${findJobId.projectScore},
+                    project_feedback: ${findJobId.projectFeedback},
+                    overall_summary: ${findJobId.overallSummary}
             }`}) : 
             res.status(200).json({message: `id: ${findJobId.id} , status: ${findJobId.status}`});
         } catch (error) {

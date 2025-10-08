@@ -1,4 +1,5 @@
-const { Upload, Evaluate} = require ("../models")
+const { Upload, Evaluate} = require ("../models");
+const { processEvaluationJob } = require("../worker/evaluate");
 
 class Controller {
     static async evaluate(req,res){
@@ -18,6 +19,8 @@ class Controller {
             const evaluate = await Evaluate.create({jobTitle, cvId, projectId})
 
             res.status(201).json({message: `id: ${evaluate.id} , status: ${evaluate.status}`});
+            
+            processEvaluationJob(evaluate.id)
         } catch (error) {
             res.status(500).json({ error: "Internal server error" });
         }

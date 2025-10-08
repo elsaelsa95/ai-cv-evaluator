@@ -9,19 +9,19 @@ module.exports = {
      * Example:
      * await queryInterface.createTable('users', { id: Sequelize.INTEGER });
      */
-    await queryInterface.addColumn("Evaluates", "cv_match_rate", {
+    await queryInterface.addColumn("Evaluates", "cvMatchRate", {
       type: Sequelize.FLOAT,
     });
-    await queryInterface.addColumn("Evaluates", "cv_feedback", {
+    await queryInterface.addColumn("Evaluates", "cvFeedback", {
       type: Sequelize.TEXT,
     });
-    await queryInterface.addColumn("Evaluates", "project_score", {
+    await queryInterface.addColumn("Evaluates", "projectScore", {
       type: Sequelize.FLOAT,
     });
-    await queryInterface.addColumn("Evaluates", "project_feedback", {
+    await queryInterface.addColumn("Evaluates", "projectFeedback", {
       type: Sequelize.TEXT,
     });
-    await queryInterface.addColumn("Evaluates", "overall_summary", {
+    await queryInterface.addColumn("Evaluates", "overallSummary", {
       type: Sequelize.TEXT,
     });
   },
@@ -33,10 +33,10 @@ module.exports = {
      * Example:
      * await queryInterface.dropTable('users');
      */
-    await queryInterface.removeColumn("Evaluates", "cv_match_rate");
-    await queryInterface.removeColumn("Evaluates", "cv_feedback");
-    await queryInterface.removeColumn("Evaluates", "project_score");
-    await queryInterface.removeColumn("Evaluates", "project_feedback");
-    await queryInterface.removeColumn("Evaluates", "overall_summary");
+    await queryInterface.removeColumn("Evaluates", "cvMatchRate");
+    await queryInterface.removeColumn("Evaluates", "cvFeedback");
+    await queryInterface.removeColumn("Evaluates", "projectScore");
+    await queryInterface.removeColumn("Evaluates", "projectFeedback");
+    await queryInterface.removeColumn("Evaluates", "overallSummary");
   }
 };

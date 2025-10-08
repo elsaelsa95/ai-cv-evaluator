@@ -1,0 +1,113 @@
+## About this project
+CV Evaluator
+
+## Requirement
+- Node.js
+- PostgreSQL
+- DBeaver
+- Postman
+
+## Setup and installation
+```bash
+git clone https://github.com/elsaelsa95/ai-cv-evaluator.git
+```
+```bash
+cd ai-cv-evaluator
+```
+
+Install package :
+```bash
+npm i
+```
+
+Create Database :
+```bash
+npx sequelize-cli db:create
+```
+Migrate Database :
+```bash
+npx sequelize-cli db:migrate 
+```
+
+Run the development server:
+```bash
+npx nodemon app.js
+```
+
+## Endpoint Documentation
+
+### 1. Upload
+```bash
+POST/upload
+
+- Body : form-data
+    {
+        cv,
+        project
+    }
+
+- Response 201 :
+   {
+        "message": "CV and project upload successful!",
+        "cv": {
+                "originalName": "Elsa Lustiana - FS Developer 2025.pdf",
+                "mimeType": "application/pdf",
+                "size": 72989,
+                "path": "uploads/5a7a9e0843db56fbce06f19677ebd1db",
+                "field": "cv"
+            },
+        "project": {
+                "originalName": "Case Study Brief - Backend.pdf",
+                "mimeType": "application/pdf",
+                "size": 142856,
+                "path": "uploads/f01654331f4da15fb8ea3db558ca4742",
+                "field": "project"
+            }
+    }
+```
+
+### 2. Evaluate
+```bash
+POST/evaluate
+
+- Body :
+    {
+        "jobTitle": "Backend Developer",
+        "cvId": 1,
+        "projectId": 2
+    }
+
+- Response 201 :
+    {
+        "message": "id: 3 , status: queued"
+    }
+```
+
+### 3. Result
+```bash
+GET/result/:id
+
+- Response 200 :
+    {
+    "message": "id: 1 , status: queued"
+    }
+
+    Or
+
+    {
+    "message": "id: 1 , status: processing"
+    }
+
+    Or
+
+    {
+    "message": "id: 3, \n                
+        status: complete,\n                
+        result: {\n                    
+        cv_match_rate: 0.82,\n                    
+        cv_feedback: Strong technical background, but limited leadership exposure.,\n                    
+        project_score: 4.3,\n                    
+        project_feedback: Good modular code and documentation.,\n                    
+        overall_summary: Candidate fits well for senior backend role.\n            }"
+    }       
+```
